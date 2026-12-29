@@ -11,9 +11,9 @@
   --cyan:        #00ffcc;
   --magenta:     #ff2d78;
   --yellow:      #ffd700;
-  --purple:      #7b2fff;
+  --purple:      #a27bff;
   --text:        #c8d8e8;
-  --text-dim:    #5a6a7a;
+  --text-dim:    #8494a4;
   --text-jp:     #3a4a5a;
   --font-pixel:  'Press Start 2P', monospace;
   --font-mono:   'Share Tech Mono', monospace;
@@ -28,9 +28,9 @@
   --bg-card:     #faf7f0;
   --border:      #c8bfa8;
   --border-glow: #00886644;
-  --cyan:        #007755;
+  --cyan:        #006b4c;
   --magenta:     #b81050;
-  --yellow:      #8a6200;
+  --yellow:      #7a5600;
   --purple:      #5a18cc;
   --text:        #1a1614;
   --text-dim:    #6a5e50;
@@ -81,8 +81,8 @@ h1, h2, h3 {
   letter-spacing: 0.02em;
 }
 h1 { font-size: clamp(0.9rem, 2.5vw, 1.4rem); color: var(--cyan); }
-h2 { font-size: clamp(0.7rem, 1.8vw, 1rem); color: var(--cyan); }
-h3 { font-size: clamp(0.6rem, 1.4vw, 0.8rem); color: var(--yellow); }
+h2 { font-size: clamp(0.8rem, 1.8vw, 1rem); color: var(--cyan); }
+h3 { font-size: clamp(0.7rem, 1.4vw, 0.8rem); color: var(--yellow); }
 p  { margin-bottom: 1rem; }
 a  { color: var(--cyan); text-decoration: none; transition: color 0.2s; }
 a:hover { color: var(--magenta); }
@@ -215,7 +215,7 @@ a:hover { color: var(--magenta); }
 }
 .nav-logo {
   font-family: var(--font-pixel);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--text);
   letter-spacing: 0.05em;
 }
@@ -228,7 +228,7 @@ a:hover { color: var(--magenta); }
 }
 .nav-links a {
   font-family: var(--font-pixel);
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   color: var(--text-dim);
   letter-spacing: 0.1em;
   transition: color 0.2s, text-shadow 0.2s;
@@ -249,7 +249,9 @@ a:hover { color: var(--magenta); }
 
 /* Hero */
 .hero {
-  min-height: 100vh;
+  /* Leave room for the fixed-nav offset so the scroll hint stays on screen */
+  min-height: calc(100vh - 60px);
+  min-height: calc(100svh - 60px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -311,6 +313,8 @@ a:hover { color: var(--magenta); }
   margin-bottom: 2.5rem;
   letter-spacing: 0.15em;
 }
+/* Not-yet-typed text keeps its space so the page never reflows */
+.typewriter-rest { visibility: hidden; }
 .hero-desc {
   font-family: var(--font-mono);
   font-size: 0.95rem;
@@ -327,7 +331,7 @@ a:hover { color: var(--magenta); }
 }
 .btn {
   font-family: var(--font-pixel);
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.1em;
   padding: 0.9rem 1.8rem;
   border: 2px solid var(--cyan);
@@ -339,6 +343,7 @@ a:hover { color: var(--magenta); }
   display: inline-block;
   position: relative;
   overflow: hidden;
+  isolation: isolate; /* keeps the z-index:-1 hover fill above section backgrounds */
 }
 .btn::before {
   content: '';
@@ -363,7 +368,7 @@ a:hover { color: var(--magenta); }
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-pixel);
-  font-size: 0.45rem;
+  font-size: 0.625rem;
   color: var(--text-dim);
   letter-spacing: 0.15em;
   animation: bounce 2s infinite;
@@ -426,7 +431,7 @@ a:hover { color: var(--magenta); }
 }
 .section-label {
   font-family: var(--font-pixel);
-  font-size: 0.5rem;
+  font-size: 0.625rem;
   color: var(--text-dim);
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -468,7 +473,7 @@ a:hover { color: var(--magenta); }
 }
 .tag {
   font-family: var(--font-pixel);
-  font-size: 0.45rem;
+  font-size: 0.625rem;
   padding: 0.4rem 0.8rem;
   border: 1px solid var(--border);
   color: var(--text-dim);
@@ -576,14 +581,14 @@ a:hover { color: var(--magenta); }
 .preview-card:hover::before { transform: scaleY(1); }
 .card-num {
   font-family: var(--font-pixel);
-  font-size: 0.45rem;
+  font-size: 0.625rem;
   color: var(--magenta);
   margin-bottom: 0.8rem;
   letter-spacing: 0.2em;
 }
 .card-title {
   font-family: var(--font-pixel);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--cyan);
   margin-bottom: 0.8rem;
   letter-spacing: 0.05em;
@@ -605,7 +610,7 @@ a:hover { color: var(--magenta); }
   display: inline-block;
   margin-top: 1.2rem;
   font-family: var(--font-pixel);
-  font-size: 0.45rem;
+  font-size: 0.625rem;
   color: var(--cyan);
   letter-spacing: 0.1em;
   border-bottom: 1px solid transparent;
@@ -677,19 +682,19 @@ a:hover { color: var(--magenta); }
   position: absolute;
   left: -2.35rem;
   top: 0.15rem;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--cyan);
 }
 .timeline-date {
   font-family: var(--font-pixel);
-  font-size: 0.5rem;
+  font-size: 0.625rem;
   color: var(--magenta);
   letter-spacing: 0.1em;
   margin-bottom: 0.4rem;
 }
 .timeline-role {
   font-family: var(--font-pixel);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--cyan);
   margin-bottom: 0.3rem;
 }
@@ -710,7 +715,7 @@ a:hover { color: var(--magenta); }
 }
 .skill-group-title {
   font-family: var(--font-pixel);
-  font-size: 0.5rem;
+  font-size: 0.625rem;
   color: var(--yellow);
   letter-spacing: 0.1em;
   margin-bottom: 0.8rem;
@@ -779,13 +784,13 @@ a:hover { color: var(--magenta); }
 }
 .project-num {
   font-family: var(--font-pixel);
-  font-size: 0.45rem;
+  font-size: 0.625rem;
   color: var(--magenta);
   margin-bottom: 0.6rem;
 }
 .project-title {
   font-family: var(--font-pixel);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   color: var(--cyan);
   margin-bottom: 0.8rem;
   line-height: 1.6;
@@ -799,7 +804,7 @@ a:hover { color: var(--magenta); }
 }
 .tech-tag {
   font-family: var(--font-pixel);
-  font-size: 0.4rem;
+  font-size: 0.625rem;
   padding: 0.3rem 0.6rem;
   background: var(--bg-panel);
   border: 1px solid var(--purple);
@@ -809,7 +814,7 @@ a:hover { color: var(--magenta); }
 .project-links { display: flex; gap: 1rem; }
 .project-link {
   font-family: var(--font-pixel);
-  font-size: 0.45rem;
+  font-size: 0.625rem;
   color: var(--cyan);
   letter-spacing: 0.1em;
   border: 1px solid var(--border);
@@ -839,12 +844,12 @@ a:hover { color: var(--magenta); }
 .tool-card-jp {
   font-family: var(--font-jp);
   font-size: 0.8rem;
-  color: var(--text-jp);
+  color: var(--text-dim);
   margin-bottom: 0.8rem;
 }
 .tool-card-go {
   font-family: var(--font-pixel);
-  font-size: 0.45rem;
+  font-size: 0.625rem;
   color: var(--cyan);
   letter-spacing: 0.1em;
 }
@@ -864,7 +869,7 @@ a:hover { color: var(--magenta); }
 .tool-field { display: flex; flex-direction: column; gap: 0.5rem; }
 .tool-field label {
   font-family: var(--font-pixel);
-  font-size: 0.45rem;
+  font-size: 0.625rem;
   color: var(--magenta);
   letter-spacing: 0.1em;
   line-height: 1.6;
@@ -902,7 +907,7 @@ a:hover { color: var(--magenta); }
 }
 .tool-readout-label {
   font-family: var(--font-pixel);
-  font-size: 0.45rem;
+  font-size: 0.625rem;
   color: var(--text-dim);
   letter-spacing: 0.1em;
 }
@@ -946,11 +951,12 @@ a:hover { color: var(--magenta); }
   border-bottom: 1px solid var(--border);
   align-items: start;
   transition: all 0.2s;
+  position: relative;
 }
 .blog-post-item:hover .blog-post-title { color: var(--magenta); }
 .blog-post-date {
   font-family: var(--font-pixel);
-  font-size: 0.45rem;
+  font-size: 0.625rem;
   color: var(--text-dim);
   letter-spacing: 0.05em;
   white-space: nowrap;
@@ -959,17 +965,20 @@ a:hover { color: var(--magenta); }
 }
 .blog-post-title {
   font-family: var(--font-pixel);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--cyan);
   margin-bottom: 0.6rem;
   line-height: 1.6;
   transition: color 0.2s;
 }
+/* Whole row is clickable via the title link; tags sit above it */
+.blog-post-title a { color: inherit; }
+.blog-post-title a::after { content: ''; position: absolute; inset: 0; }
 .blog-post-excerpt { font-size: 0.9rem; color: var(--text-dim); line-height: 1.7; }
-.blog-post-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+.blog-post-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; position: relative; z-index: 1; width: fit-content; }
 .blog-tag {
   font-family: var(--font-pixel);
-  font-size: 0.4rem;
+  font-size: 0.625rem;
   padding: 0.2rem 0.5rem;
   border: 1px solid var(--magenta);
   color: var(--magenta);
@@ -994,7 +1003,7 @@ a:hover { color: var(--magenta); }
 }
 .post-meta {
   font-family: var(--font-pixel);
-  font-size: 0.45rem;
+  font-size: 0.625rem;
   color: var(--text-dim);
   letter-spacing: 0.1em;
   margin-bottom: 1rem;
@@ -1002,7 +1011,7 @@ a:hover { color: var(--magenta); }
 .post-meta .post-date { color: var(--magenta); }
 .post-title {
   font-family: var(--font-pixel);
-  font-size: clamp(0.7rem, 2vw, 1.1rem);
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
   color: var(--cyan);
   line-height: 1.6;
   margin-bottom: 1rem;
@@ -1048,6 +1057,18 @@ a:hover { color: var(--magenta); }
   padding: 0;
   color: var(--text);
 }
+/* Highlighted blocks: Hugo wraps line numbers + code in a table of two <pre>s,
+   so the frame goes on the wrapper and Chroma's own colors are left alone */
+.post-body .highlight {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cyan);
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  background: #272822;
+}
+.post-body .highlight pre { border: none; margin: 0; padding: 1.2rem; }
+.post-body .highlight td:first-child pre { padding-right: 0; }
+.post-body .highlight pre code { color: inherit; }
 .post-body hr {
   border: none;
   border-top: 1px solid var(--border);
@@ -1105,7 +1126,7 @@ a:hover { color: var(--magenta); }
 .footer-links { display: flex; gap: 1.5rem; }
 .footer-links a {
   font-family: var(--font-pixel);
-  font-size: 0.5rem;
+  font-size: 0.625rem;
   color: var(--text-dim);
   letter-spacing: 0.1em;
 }
@@ -1114,7 +1135,6 @@ a:hover { color: var(--magenta); }
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--text-dim);
-  opacity: 0.5;
 }
 
 /* ── Animations ── */
@@ -1126,6 +1146,32 @@ a:hover { color: var(--magenta); }
 .fade-in.visible {
   opacity: 1;
   transform: none;
+}
+
+/* ── 404 ── */
+.not-found {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+}
+.not-found-code {
+  font-size: clamp(3rem, 12vw, 6rem);
+  text-shadow: 0 0 20px var(--border-glow);
+  margin-bottom: 1rem;
+}
+.not-found-jp { font-family: var(--font-jp); font-size: 1.2rem; color: var(--magenta); margin-bottom: 1rem; }
+.not-found-desc { color: var(--text-dim); margin-bottom: 2.5rem; }
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .glitch::before, .glitch::after { display: none; }
+  .fade-in { opacity: 1; transform: none; }
 }
 
 /* ── Responsive ── */

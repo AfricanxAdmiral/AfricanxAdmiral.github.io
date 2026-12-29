@@ -4,6 +4,7 @@
     <div class="footer-links">
       {{ with site.Params.github }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}
       {{ with site.Params.email }}<a href="mailto:{{ . }}">Email</a>{{ end }}
+      {{ with site.GetPage "/blog" }}{{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}{{ end }}
     </div>
     <div class="footer-copy">© {{ now.Year }} {{ site.Params.author }} — built with Hugo</div>
   </div>

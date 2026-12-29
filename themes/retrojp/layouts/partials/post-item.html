@@ -1,0 +1,12 @@
+<div class="blog-post-item fade-in">
+  <div class="blog-post-date">{{ .Date.Format "2006.01.02" }}</div>
+  <div>
+    <div class="blog-post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+    <div class="blog-post-excerpt">{{ .Summary | truncate 150 }}</div>
+    {{ with .GetTerms "tags" }}
+    <div class="blog-post-tags">
+      {{ range . }}<a class="blog-tag" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+    </div>
+    {{ end }}
+  </div>
+</div>

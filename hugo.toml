@@ -3,6 +3,10 @@ locale = "en-us"
 title = "AfricanxAdmiral"
 theme = "retrojp"
 
+# Tags only — no empty /categories/ page
+[taxonomies]
+  tag = "tags"
+
 [params]
   author = "AfricanxAdmiral"
   description = "Software Engineer · Camera Man · Couch Potato"
@@ -10,7 +14,7 @@ theme = "retrojp"
   japaneseTitle = "生活の記録"
   github = "https://github.com/AfricanxAdmiral"
   email = "guiltyxapple@gmail.com"
-  avatar = "/img/avatar.png"
+  avatar = "/img/avatar.jpg"
   avatarCaption = "Picture taken at 伏見稲荷神社 with Sony A6700 feat. ぷわぷわぽぷら."
 
 [menu]

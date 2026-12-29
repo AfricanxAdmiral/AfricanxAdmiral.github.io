@@ -1,3 +1,6 @@
+// Visitors who ask the OS for less motion get instant state changes instead
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 // ── Theme toggle with CRT transition ──────────────────────────
 const themeToggleBtn = document.getElementById('theme-toggle');
 const themeOverlay   = document.getElementById('theme-overlay');
@@ -20,6 +23,9 @@ function triggerCRTSwitch() {
   if (!themeOverlay) return;
   const next = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark'
     ? 'light' : 'dark';
+
+  // No animation means no animationend, so swap directly
+  if (reducedMotion.matches) { applyTheme(next); return; }
 
   // Phase 1 — collapse screen to line
   themeOverlay.classList.add('crt-off');
@@ -47,7 +53,17 @@ if (themeToggleBtn) {
 const menuToggle = document.querySelector('.nav-toggle');
 const navLinks   = document.querySelector('.nav-links');
 if (menuToggle && navLinks) {
-  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  const setMenu = open => {
+    navLinks.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+  };
+  menuToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
 }
 
 // ── Scroll fade-in observer ───────────────────────────────────
@@ -155,7 +171,7 @@ function focusHashTarget() {
   // the card's scroll-margin-top so the fixed nav doesn't cover it) and the
   // horizontal carousel so an off-screen card is brought into view. Doing the
   // maths by hand instead races the browser's own in-flight anchor jump.
-  target.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'center' });
+  target.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start', inline: 'center' });
 }
 
 // Run after layout settles (the native anchor jump may still be in flight at
@@ -165,13 +181,21 @@ window.addEventListener('hashchange', focusHashTarget);
 
 // ── Typewriter for hero tagline ───────────────────────────────
 const typeEl = document.querySelector('.typewriter');
-if (typeEl) {
+if (typeEl && !reducedMotion.matches) {
   const text = typeEl.dataset.text || typeEl.textContent;
-  typeEl.textContent = '';
+  // Full text is laid out from the start; letters just move from the hidden
+  // span to the visible one, so wrapping on small screens can't shift the page.
+  const typed = document.createElement('span');
+  const rest = document.createElement('span');
+  rest.className = 'typewriter-rest';
+  rest.textContent = text;
+  typeEl.replaceChildren(typed, rest);
   let i = 0;
   const type = () => {
     if (i < text.length) {
-      typeEl.textContent += text[i++];
+      i++;
+      typed.textContent = text.slice(0, i);
+      rest.textContent = text.slice(i);
       setTimeout(type, 60);
     }
   };

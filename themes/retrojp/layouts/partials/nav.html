@@ -4,11 +4,11 @@
       <span class="nav-logo-bracket">[</span>{{ site.Params.author }}<span class="nav-logo-bracket">]</span>
     </a>
     <div class="nav-right">
-      <ul class="nav-links">
+      <ul class="nav-links" id="nav-links">
         {{ range site.Menus.main }}
         {{/* Exact match for HOME; section links also stay lit on their child pages */}}
         {{ $active := or (eq $.RelPermalink .URL) (and (ne .URL "/") (hasPrefix $.RelPermalink .URL)) }}
-        <li><a href="{{ .URL | relURL }}" class="{{ if $active }}active{{ end }}">{{ .Name }}</a></li>
+        <li><a href="{{ .URL | relURL }}" {{ if $active }}class="active"{{ end }}{{ if eq $.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
         {{ end }}
       </ul>
       <div class="nav-sep"></div>
@@ -16,6 +16,6 @@
         <div class="toggle-track"><div class="toggle-thumb"></div></div>
       </button>
     </div>
-    <button class="nav-toggle" aria-label="toggle menu">&#9776;</button>
+    <button class="nav-toggle" aria-label="toggle menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
   </div>
 </nav>

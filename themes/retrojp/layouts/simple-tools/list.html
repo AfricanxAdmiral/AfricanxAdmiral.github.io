@@ -21,7 +21,7 @@
       <div class="project-num">TOOL_{{ printf "%02d" (add $i 1) }}</div>
       <div class="project-title">{{ $tool.Title }}</div>
       {{ with $tool.Params.jp }}<div class="tool-card-jp">{{ . }}</div>{{ end }}
-      <div class="project-desc">{{ $tool.Params.summary }}</div>
+      <div class="project-desc">{{ $tool.Summary }}</div>
       <div class="tool-card-go">OPEN →</div>
     </a>
     {{ else }}
